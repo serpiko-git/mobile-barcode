@@ -9,7 +9,8 @@
   "scripts": {
     "build": "tsc -p .",
     "typecheck": "tsc -p . --noEmit",
-    "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts",
+    "bench": "node bench/codabar-vs-zxing.ts"
   },
   "dependencies": {
     "@zxing/library": "^0.21.3"
