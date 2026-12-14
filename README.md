@@ -112,3 +112,7 @@ loop();
 
 - `format`: `"CODABAR"` 또는 `"CODE_39"`
 - `text`: 원시 값입니다. Codabar는 start/stop 문자(A~D)가 붙어 올 수 있으니 본문만 필요하면 `stripCodabarGuards()`를 쓰세요. Code 39의 `*`는 두 엔진 모두 떼고 줍니다.
+
+## 라이선스
+
+[MIT](LICENSE)
