@@ -114,8 +114,8 @@ loop();
 
 | 샘플 | 기대값 (`text`) | 본문 (`stripCodabarGuards`) |
 |---|---|---|
-| ![Codabar 14737](samples/codabar-14737.png) | `A14737A` | `14737` |
-| ![Codabar 8874](samples/codabar-8874.png) | `A8874A` | `8874` |
+| ![Codabar 14737](https://raw.githubusercontent.com/serpiko-git/mobile-barcode/main/samples/codabar-14737.png) | `A14737A` | `14737` |
+| ![Codabar 8874](https://raw.githubusercontent.com/serpiko-git/mobile-barcode/main/samples/codabar-8874.png) | `A8874A` | `8874` |
 
 모니터에 띄울 때는 바코드가 조준 상자 가로의 절반 이상을 채우도록 가까이 대세요. 이미지 파일을 직접 읽어 보려면 휘도 배열로 바꿔 `scanCodabar()`에 넘기면 됩니다.
 
