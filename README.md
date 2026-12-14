@@ -108,6 +108,34 @@ loop();
 
 `scanCodabar(lum, width, height, options)`를 직접 호출하면 사진이나 캔버스에서도 쓸 수 있습니다.
 
+## 샘플로 테스트하기
+
+실제 라벨을 휴대폰으로 찍은 Codabar 사진입니다. 구현한 화면을 띄운 뒤 PC 모니터에 이 이미지를 크게 띄우고 휴대폰 카메라로 비춰 보세요. 아래 값이 나오면 정상입니다.
+
+| 샘플 | 기대값 (`text`) | 본문 (`stripCodabarGuards`) |
+|---|---|---|
+| ![Codabar 14737](samples/codabar-14737.png) | `A14737A` | `14737` |
+| ![Codabar 8874](samples/codabar-8874.png) | `A8874A` | `8874` |
+
+모니터에 띄울 때는 바코드가 조준 상자 가로의 절반 이상을 채우도록 가까이 대세요. 이미지 파일을 직접 읽어 보려면 휘도 배열로 바꿔 `scanCodabar()`에 넘기면 됩니다.
+
+```ts
+import { scanCodabar } from "mobile-barcode";
+
+const img = new Image();
+img.src = "samples/codabar-14737.png";
+await img.decode();
+const canvas = document.createElement("canvas");
+canvas.width = img.width;
+canvas.height = img.height;
+const ctx = canvas.getContext("2d")!;
+ctx.drawImage(img, 0, 0);
+const { data } = ctx.getImageData(0, 0, img.width, img.height);
+const lum = new Uint8ClampedArray(img.width * img.height);
+for (let i = 0; i < lum.length; i++) lum[i] = (data[i * 4] + 2 * data[i * 4 + 1] + data[i * 4 + 2]) / 4;
+console.log(scanCodabar(lum, img.width, img.height)[0]?.text); // "A14737A"
+```
+
 ## 결과 값
 
 - `format`: `"CODABAR"` 또는 `"CODE_39"`
