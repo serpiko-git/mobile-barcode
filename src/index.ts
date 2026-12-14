@@ -6,11 +6,11 @@ export {
   type BarcodeKindFormat,
   type DecodedBarcode,
   type DecoderEngine,
-} from "./barcodeScanner";
-export { scanCodabar, type CodabarHit, type CodabarOptions } from "./codabarDecoder";
+} from "./barcodeScanner.js";
+export { scanCodabar, type CodabarHit, type CodabarOptions } from "./codabarDecoder.js";
 export {
   buildVideoConstraintCandidates,
   isBackCameraLabel,
   openBackCamera,
   warmUpCameraPermission,
-} from "./camera";
+} from "./camera.js";

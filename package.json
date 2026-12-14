@@ -2,14 +2,41 @@
   "name": "mobile-barcode",
   "version": "0.1.0",
   "description": "모바일 웹 카메라로 Codabar·Code 39 바코드 인식 — BarcodeDetector 우선, 자체 Codabar 디코더 폴백",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/serpiko-git/mobile-barcode.git"
+  },
+  "homepage": "https://github.com/serpiko-git/mobile-barcode#readme",
+  "bugs": "https://github.com/serpiko-git/mobile-barcode/issues",
+  "keywords": [
+    "barcode",
+    "codabar",
+    "nw-7",
+    "code39",
+    "scanner",
+    "camera",
+    "mobile",
+    "barcodedetector",
+    "zxing"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "files": ["dist", "src"],
   "scripts": {
     "build": "tsc -p .",
     "typecheck": "tsc -p . --noEmit",
-    "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts",
+    "bench": "node bench/codabar-vs-zxing.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@zxing/library": "^0.21.3"

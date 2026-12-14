@@ -6,7 +6,7 @@ import {
   MultiFormatOneDReader,
   RGBLuminanceSource,
 } from "@zxing/library";
-import { scanCodabar, type CodabarOptions } from "./codabarDecoder";
+import { scanCodabar, type CodabarOptions } from "./codabarDecoder.js";
 
 /**
  * 모바일 웹 카메라 프레임에서 1D 바코드(Codabar·Code 39)를 읽는다.
