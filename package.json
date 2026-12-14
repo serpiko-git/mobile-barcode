@@ -1,6 +1,6 @@
 {
   "name": "mobile-barcode",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "모바일 웹 카메라로 Codabar·Code 39 바코드 인식 — BarcodeDetector 우선, 자체 Codabar 디코더 폴백",
   "license": "MIT",
   "repository": {
